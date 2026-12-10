@@ -1,0 +1,2 @@
+recursive-include skillbridge-flux/frontend/build *
+include pyproject.toml

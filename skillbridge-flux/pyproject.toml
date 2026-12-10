@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillbridge-flux"
+version = "0.0.1"
+description = "Flux Lines animated background for SkillBridge"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Aayush Babaria", email = "aayushrb06@gmail.com" }]
+dependencies = ["streamlit >= 1.51"]
+
+[tool.setuptools.packages.find]
+include = ["skillbridge_flux*"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+skillbridge_flux = ["frontend/build/**/*", "pyproject.toml"]

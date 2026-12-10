@@ -1,3 +1,4 @@
+from skillbridge_flux import skillbridge_flux
 import streamlit as st
 import textwrap
 from SRC.resume_parser import extract_uploaded_resume
@@ -762,22 +763,9 @@ if selected_page == "🏠 Dashboard":
 
         # HERO SECTION
 
-    hero_html = """
-<div class="hero-glass">
-<div style="color:#D2FF72; font-size:13px; font-weight:800; letter-spacing:3px; margin-bottom:22px;">
-YOUR CAREER. YOUR NEXT MOVE.
-</div>
-<h1 style="color:#F8F6FF; font-size:46px; font-weight:800; margin:0;">
-SkillBridge <span style="color:#D2FF72;">2.0</span>
-</h1>
-<p style="color:#C4B6D9; font-size:17px; margin-top:18px; margin-bottom:5px;">
-Discover your strengths. Identify skill gaps. Find internships that move your career forward.
-</p>
-</div>
-"""
+        # FLUX LINES HERO
 
-    st.markdown(hero_html, unsafe_allow_html=True)
-
+    skillbridge_flux("SkillBridge")
 
     st.write("")
 
@@ -821,9 +809,11 @@ Discover your strengths. Identify skill gaps. Find internships that move your ca
 
         if resume_file is None:
             st.warning("Please upload your resume.")
+            st.stop()
 
         elif not internship_description.strip():
             st.warning("Please enter an internship description.")
+            st.stop()
 
         else:
 
@@ -962,8 +952,7 @@ Discover your strengths. Identify skill gaps. Find internships that move your ca
                     badges = ""
 
                     for skill in missing:
-                        for skill in missing:
-                            badges += f'<span class="skill-badge missing-badge">{skill}</span>'
+                        badges += f'<span class="skill-badge missing-badge">{skill}</span>'
                     st.markdown(badges, unsafe_allow_html=True)
                 else:
                     st.write("No missing skills! Great job.")
@@ -975,7 +964,6 @@ Discover your strengths. Identify skill gaps. Find internships that move your ca
             badges = ""
 
             for skill in resume_skills:
-                for skill in resume_skills:
                     badges += f'<span class="skill-badge resume-badge">{skill}</span>'
 
             st.markdown(badges, unsafe_allow_html=True)

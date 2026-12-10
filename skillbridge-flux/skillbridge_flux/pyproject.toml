@@ -1,0 +1,7 @@
+[project]
+name = "skillbridge-flux"
+version = "0.0.1"
+
+[[tool.streamlit.component.components]]
+name = "skillbridge-flux"
+asset_dir = "frontend/build"

@@ -23,3 +23,8 @@ Thumbs.db
 
 # Personal Resumes
 DATA/resumes/*
+# SkillBridge Flux Component - Generated Files
+skillbridge-flux/build/
+skillbridge-flux/*.egg-info/
+skillbridge-flux/**/node_modules/
+skillbridge-flux/**/__pycache__/
