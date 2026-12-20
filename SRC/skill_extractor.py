@@ -5,10 +5,13 @@ def extract_skills(text):
     text = text.lower()
 
     skills_list = [
-        "python", "java", "c++", "c#",
-        "machine learning", "deep learning",
-        "data structures", "sql", "pandas", "numpy",
-        "tensorflow", "pytorch", "html", "css", "javascript"
+    "python", "java", "c++", "c#",
+    "machine learning", "deep learning",
+    "data structures", "sql", "pandas", "numpy",
+    "tensorflow", "pytorch", "html", "css", "javascript",
+    "data analysis",
+    "natural language processing",
+    "scikit-learn"
     ]
 
     extracted_skills = []

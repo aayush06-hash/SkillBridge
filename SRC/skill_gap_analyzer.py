@@ -3,6 +3,11 @@ def analyze_skill_gap(resume_skills, required_skills):
     matched_skills = []
     missing_skills = []
 
+    # Convert resume skills into lowercase
+    resume_skills = [
+        skill.lower() for skill in resume_skills
+    ]
+
     # Check every required skill
     for skill in required_skills:
 

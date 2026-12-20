@@ -3,3 +3,8 @@ pymupdf
 scikit-learn
 pandas
 ./skillbridge-flux
+
+pytesseract
+Pillow
+opencv-python-headless
+numpy

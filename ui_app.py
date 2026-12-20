@@ -1,7 +1,7 @@
 from skillbridge_flux import skillbridge_flux
 import streamlit as st
 import textwrap
-from SRC.resume_parser import extract_uploaded_resume
+from SRC.resume_parser import (extract_uploaded_resume , extract_image_text)
 from SRC.text_processing import clean_text
 from SRC.skill_extractor import extract_skills
 from SRC.internship_parser import parse_internship_description
@@ -782,12 +782,12 @@ if selected_page == "🏠 Dashboard":
             st.subheader("📄 Your Resume")
 
             resume_file = st.file_uploader(
-                "Upload your resume (PDF)",
-                type=["pdf"]
+                "Upload your resume (PDF,JPG,JPEG,PNG)",
+                type=["pdf" , "jpg" , "jpeg" , "png"]
             )
 
             st.caption(
-                "Upload your latest resume in PDF format."
+                "Upload your latest resume in PDF or image format."
             )
 
 
@@ -818,9 +818,24 @@ if selected_page == "🏠 Dashboard":
         else:
 
             # Extract resume text
-            resume_text = extract_uploaded_resume(
-                resume_file.getvalue()
-            )
+            try:
+
+                if resume_file.name.lower().endswith(".pdf"):
+
+                    resume_text = extract_uploaded_resume(
+                        resume_file.getvalue()
+                    )
+
+                else:
+
+                    resume_text = extract_image_text(
+                        resume_file.getvalue()
+                    )
+
+            except (ValueError, RuntimeError) as e:
+
+                st.error(str(e))
+                st.stop()
 
             # Clean resume
             cleaned_resume = clean_text(resume_text)
