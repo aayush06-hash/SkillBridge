@@ -33,7 +33,7 @@ def save_internship_description():
     )
 
 st.set_page_config(
-    page_title="SkillBridge 2.0",
+    page_title="SkillBridge",
     page_icon="🎯",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -777,7 +777,7 @@ selected_page = st.sidebar.radio(
 
 st.sidebar.markdown("---")
 
-st.sidebar.caption("SkillBridge 2.0 | Built with Python")
+st.sidebar.caption("SkillBridge | Built with Python")
 
 if selected_page == "🏠 Dashboard":
 
@@ -1275,6 +1275,6 @@ elif selected_page == "🎯 Internship Matching":
 elif selected_page == "ℹ️ About":
     st.title("ℹ️ About SkillBridge")
     st.write(
-        "SkillBridge 2.0 is an intelligent internship "
+        "SkillBridge is an intelligent internship "
         "recommendation and skill gap analysis system."
     )    

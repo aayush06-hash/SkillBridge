@@ -1,8 +1,8 @@
-# SkillBridge 2.0
+# SkillBridge
 
 ### Intelligent Internship Matching & Skill Gap Analysis System
 
-SkillBridge 2.0 is a Python-based application that analyses resumes against internship descriptions to help students understand their compatibility with different opportunities.
+SkillBridge is a Python-based application that analyses resumes against internship descriptions to help students understand their compatibility with different opportunities.
 
 The application extracts skills from resumes, identifies missing requirements, and combines skill matching with traditional and semantic text similarity to calculate an overall compatibility score.
 
@@ -113,7 +113,7 @@ Uses the `all-MiniLM-L6-v2` Sentence Transformer model to generate text embeddin
 
 ## Project Structure
 ```text
-SkillBridge-2.0/
+SkillBridge/
 │
 ├── ui_app.py
 ├── app.py
@@ -151,13 +151,13 @@ SkillBridge-2.0/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/aayush06-hash/SkillBridge-2.0.git
+git clone https://github.com/aayush06-hash/SkillBridge.git
 ```
 
 ### 2. Navigate into the project
 
 ```bash
-cd SkillBridge-2.0
+cd SkillBridge
 ```
 
 ### 3. Create a virtual environment
@@ -223,7 +223,7 @@ Potential enhancements for a future release include:
 
 ## Project Status
 
-**SkillBridge 2.0 — Complete**
+**SkillBridge — Complete**
 
 The current version has been developed, tested, and deployed using Streamlit Community Cloud.
 

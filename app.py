@@ -1,36 +1,61 @@
-print("SKILLBRIDGE IS RUNNING!")
-
 from SRC.resume_parser import extract_resume_text
 from SRC.text_processing import clean_text
 from SRC.skill_extractor import extract_skills
+from SRC.skill_gap_analyzer import analyze_skill_gap
 
 
-# Step 1: Extract text from PDF
+# STEP 1: Extract resume text
 
 resume_text = extract_resume_text("DATA/resumes/sample_resume.pdf")
 
 
-# Step 2: Clean the extracted text
+# STEP 2: Clean resume text
 
 cleaned_text = clean_text(resume_text)
 
 
-# Step 3: Extract skills
+# STEP 3: Extract resume skills
 
-skills = extract_skills(cleaned_text)
+resume_skills = extract_skills(cleaned_text)
 
 
-# Step 4: Display results
+# STEP 4: Define internship requirements
 
-print("\n========== SKILLBRIDGE 2.0 ==========")
+required_skills = [
+    "python",
+    "machine learning",
+    "sql",
+    "deep learning",
+    "numpy",
+    "pandas"
+]
 
-print("\nExtracted Resume Text:")
-print(resume_text)
 
-print("\nCleaned Resume Text:")
-print(cleaned_text)
+# STEP 5: Analyse skill gap
 
-print("\nIdentified Skills:")
-print(skills)
+matched, missing, percentage = analyze_skill_gap(
+    resume_skills,
+    required_skills
+)
+
+
+# STEP 6: Display results
+
+print("\n========== SKILLBRIDGE ==========")
+
+print("\nStudent Skills:")
+print(resume_skills)
+
+print("\nRequired Internship Skills:")
+print(required_skills)
+
+print("\nMatched Skills:")
+print(matched)
+
+print("\nMissing Skills:")
+print(missing)
+
+print("\nSkill Match Percentage:")
+print(round(percentage, 2), "%")
 
 print("\n=====================================")
