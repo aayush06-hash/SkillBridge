@@ -12,6 +12,25 @@ from SRC.matching_engine import (
     calculate_combined_score
 )
 
+# Initialize persistent session state
+
+if "saved_internship_description" not in st.session_state:
+    st.session_state.saved_internship_description = ""
+
+if "analysis_results" not in st.session_state:
+    st.session_state.analysis_results = None
+
+if "resume_file_data" not in st.session_state:
+    st.session_state.resume_file_data = None
+
+if "resume_file_name" not in st.session_state:
+    st.session_state.resume_file_name = None
+
+#callback function
+def save_internship_description():
+    st.session_state.saved_internship_description = (
+        st.session_state.internship_description_input
+    )
 
 st.set_page_config(
     page_title="SkillBridge 2.0",
@@ -784,7 +803,8 @@ if selected_page == "🏠 Dashboard":
 
             resume_file = st.file_uploader(
                 "Upload your resume (PDF,JPG,JPEG,PNG)",
-                type=["pdf" , "jpg" , "jpeg" , "png"]
+                type=["pdf" , "jpg" , "jpeg" , "png"],
+                key = "resume_uploader"
             )
 
             st.caption(
@@ -801,7 +821,10 @@ if selected_page == "🏠 Dashboard":
             internship_description = st.text_area(
                 "Paste internship description",
                 height=200,
-                placeholder="Paste the internship requirements, responsibilities and required skills here..."
+                placeholder="Paste the internship requirements, responsibilities and required skills here...",
+                value=st.session_state.saved_internship_description,
+                key="internship_description_input",
+                on_change=save_internship_description
             )
 
 
@@ -817,6 +840,10 @@ if selected_page == "🏠 Dashboard":
             st.stop()
 
         else:
+
+            # Preserve uploaded resume
+            st.session_state.resume_file_data = resume_file.getvalue()
+            st.session_state.resume_file_name = resume_file.name
 
             # Extract resume text
             try:
@@ -886,126 +913,137 @@ if selected_page == "🏠 Dashboard":
                 "percentage": percentage,
                 "match_score": match_score,
                 "semantic_score": semantic_score,
-                "combined_score": combined_score
+                "combined_score": combined_score,
+                "internship_description": internship_description
             }
 
-        # Display results
-            st.success("Analysis Completed!")
+    # Display saved analysis report
+    if st.session_state.analysis_results is not None:
 
+        results = st.session_state.analysis_results
+
+        st.success("Analysis Completed!")
+
+        st.markdown("""
+        <div class="report-header">
+            <h2>✦ Your Compatibility Report</h2>
+            <p>Here's how well your profile aligns with the internship requirements.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        # Three score cards
+        score1, score2, score3 = st.columns(3)
+
+        with score1:
+            st.metric(
+                "⚡ Overall Compatibility",
+                f"{results['combined_score']}%"
+            )
+
+        with score2:
+            st.metric(
+                "🎯 Skill Match",
+                f"{results['percentage']:.2f}%"
+            )
+
+        with score3:
+            st.metric(
+                "🧠 Text Similarity",
+                f"{results['match_score']}%"
+            )
+
+        st.markdown("### Your Skill Coverage")
+
+        coverage_width = max(
+            0,
+            min(100, results["percentage"])
+        )
+
+        coverage_html = textwrap.dedent(f"""
+        <div class="coverage-card">
+        <div class="coverage-top">
+        <span>Required Skills Matched</span>
+        <strong>{results['percentage']:.2f}%</strong>
+        </div>
+        <div class="coverage-track">
+        <div class="coverage-fill" style="width: {coverage_width}%;"></div>
+        </div>
+        <p>You match {results['percentage']:.2f}% of the required skills.</p>
+        </div>
+        """).strip()
+
+        st.markdown(coverage_html, unsafe_allow_html=True)
+
+        st.divider()
+
+        # Skills breakdown
+        st.markdown("## Skill Gap Analysis")
+
+        left, right = st.columns(2, gap="large")
+
+        with left:
             st.markdown("""
-            <div class="report-header">
-                <h2>✦ Your Compatibility Report</h2>
-                <p>Here's how well your profile aligns with the internship requirements.</p>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                <div style="width: 11px; height: 11px; background-color: #C6FF3D; border-radius: 50%;"></div>
+                <span style="color: #F5F0FF; font-size: 21px; font-weight: 700;">Matched Skills</span>
             </div>
             """, unsafe_allow_html=True)
 
-            # Three score cards
-            score1, score2, score3 = st.columns(3)
-
-            with score1:
-                st.metric(
-                    "⚡ Overall Compatibility",
-                    f"{combined_score}%"
-                )
-
-            with score2:
-                st.metric(
-                    "🎯 Skill Match",
-                    f"{percentage:.2f}%"
-                )
-
-            with score3:
-                st.metric(
-                    "🧠 Text Similarity",
-                    f"{match_score}%"
-                )
-
-            st.markdown("### Your Skill Coverage")
-
-            coverage_width = max(0, min(100, percentage))
-
-            coverage_html = textwrap.dedent(f"""
-            <div class="coverage-card">
-            <div class="coverage-top">
-            <span>Required Skills Matched</span>
-            <strong>{percentage:.2f}%</strong>
-            </div>
-            <div class="coverage-track">
-            <div class="coverage-fill" style="width: {coverage_width}%;"></div>
-            </div>
-            <p>You match {percentage:.2f}% of the required skills.</p>
-            </div>
-            """).strip()
-
-            st.markdown(coverage_html, unsafe_allow_html=True)
-
-            st.divider()
-
-            # Skills breakdown
-            st.markdown("## Skill Gap Analysis")
-
-            left, right = st.columns(2, gap="large")
-
-            with left:
-                st.markdown("""
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
-                    <div style="width: 11px; height: 11px; background-color: #C6FF3D; border-radius: 50%;"></div>
-                    <span style="color: #F5F0FF; font-size: 21px; font-weight: 700;">Matched Skills</span>
-                </div>
-                """, unsafe_allow_html=True)
-
-                if matched:
-                    badges = ""
-
-                    for skill in matched:
-                        badges += f'<span class="skill-badge matched-badge">{skill}</span>'
-
-                    st.markdown(badges, unsafe_allow_html=True)
-
-                else:
-                    st.write("No matched skills found.")
-
-            with right:
-                st.markdown("""
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
-                    <div style="width: 11px; height: 11px; background-color: #FF6B6B; border-radius: 50%;"></div>
-                    <span style="color: #F5F0FF; font-size: 21px; font-weight: 700;">Missing Skills</span>
-                </div>
-                """, unsafe_allow_html=True)
-
-                if missing:
-                    badges = ""
-
-                    for skill in missing:
-                        badges += f'<span class="skill-badge missing-badge">{skill}</span>'
-                    st.markdown(badges, unsafe_allow_html=True)
-                else:
-                    st.write("No missing skills! Great job.")
-
-            st.divider()
-
-            st.markdown("### 📚 Skills Detected in Your Resume")
-
-            for category, category_skills in resume_skills.items():
-
-                st.markdown(f"**{category}**")
-
+            if results["matched"]:
                 badges = ""
 
-                for skill in category_skills:
-                    badges += (
-                        f'<span class="skill-badge resume-badge">'
-                        f'{skill}</span>'
-                    )
+                for skill in results["matched"]:
+                    badges += f'<span class="skill-badge matched-badge">{skill}</span>'
 
                 st.markdown(badges, unsafe_allow_html=True)
+
+            else:
+                st.write("No matched skills found.")
+
+        with right:
+            st.markdown("""
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                <div style="width: 11px; height: 11px; background-color: #FF6B6B; border-radius: 50%;"></div>
+                <span style="color: #F5F0FF; font-size: 21px; font-weight: 700;">Missing Skills</span>
+            </div>
+            """, unsafe_allow_html=True)
+
+            if results["missing"]:
+                badges = ""
+
+                for skill in results["missing"]:
+                    badges += f'<span class="skill-badge missing-badge">{skill}</span>'
+
+                st.markdown(badges, unsafe_allow_html=True)
+
+            else:
+                st.write("No missing skills! Great job.")
+
+        st.divider()
+
+        st.markdown("### 📚 Skills Detected in Your Resume")
+
+        for category, category_skills in results["resume_skills"].items():
+
+            st.markdown(f"**{category}**")
+
+            badges = ""
+
+            for skill in category_skills:
+                badges += (
+                    f'<span class="skill-badge resume-badge">'
+                    f'{skill}</span>'
+                )
+
+            st.markdown(badges, unsafe_allow_html=True)
+
 
 elif selected_page == "📊 Skill Analysis":
 
     st.title("📊 Skill Analysis")
     st.write("Understand your strengths and identify areas for improvement.")
 
-    if "analysis_results" in st.session_state:
+    if st.session_state.analysis_results is not None:
 
         results = st.session_state.analysis_results
 
