@@ -766,7 +766,7 @@ if selected_page == "🏠 Dashboard":
 
         # FLUX LINES HERO
 
-    #skillbridge_flux("SkillBridge")
+    skillbridge_flux("SkillBridge")
 
     st.write("")
 
