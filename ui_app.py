@@ -36,7 +36,16 @@ st.set_page_config(
     page_title="SkillBridge",
     page_icon="🎯",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="expanded",
+    menu_items={
+    "About": """
+    # SkillBridge
+
+    An intelligent internship matching and skill gap analysis platform
+    using Python, OCR, TF-IDF, and Sentence Transformers.
+    """
+    }
+
 )
 
 st.markdown("""
