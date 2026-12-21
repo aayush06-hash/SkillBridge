@@ -1,10 +1,12 @@
 # SkillBridge 2.0
 
-### Intelligent Internship Recommendation & Skill Gap Analysis System
+### Intelligent Internship Matching & Skill Gap Analysis System
 
-SkillBridge is a Python-based application designed to help students identify suitable internship opportunities by analysing their resumes against internship descriptions.
+SkillBridge 2.0 is a Python-based application that analyses resumes against internship descriptions to help students understand their compatibility with different opportunities.
 
-It extracts relevant skills, identifies skill gaps and calculates compatibility scores to help users understand how well their profiles align with different opportunities.
+The application extracts skills from resumes, identifies missing requirements, and combines skill matching with traditional and semantic text similarity to calculate an overall compatibility score.
+
+It is designed to make internship preparation more structured by highlighting existing skills and areas that may need improvement.
 
 ---
 
@@ -18,63 +20,107 @@ It extracts relevant skills, identifies skill gaps and calculates compatibility 
 
 ### Internship Matching
 ![Internship Matching](screenshots/internship_matching_1.png)
+
 ![Internship Matching](screenshots/internship_matching_2.png)
+
 ![Internship Matching](screenshots/internship_matching_3.png)
+
+---
 
 ## Problem Statement
 
-Students often struggle to identify internships that match their existing skills. They may also find it difficult to understand which skills they need to develop to become better candidates.
+Students often struggle to identify internships that align with their existing technical skills. They may also find it difficult to determine which required skills are missing from their profiles.
 
-SkillBridge aims to simplify this process through automated resume analysis and internship matching.
+SkillBridge addresses this problem by automating resume analysis and comparing candidate profiles against internship requirements.
+
+---
 
 ## Features
 
-- **Resume Parsing:** Extracts text from uploaded PDF resumes.
-- **Skill Extraction:** Identifies technical skills using keyword-based extraction.
-- **Skill Gap Analysis:** Identifies matched and missing skills.
-- **Resume Matching:** Uses TF-IDF and cosine similarity to compare resumes with internship descriptions.
-- **Compatibility Scoring:** Combines skill matching and text similarity.
-- **Internship Recommendation:** Compares multiple internships and ranks them based on compatibility.
-- **Interactive Dashboard:** Displays analysis results through a Streamlit interface.
+- **Multi-Format Resume Processing:** Supports PDF resumes, including scanned PDFs, and JPG, JPEG, and PNG image uploads.
+- **OCR-Based Text Extraction:** Uses Tesseract OCR and image preprocessing to extract text from scanned and image-based documents.
+- **Categorized Skill Extraction:** Identifies technical skills and organizes them into categories.
+- **Skill Gap Analysis:** Compares extracted resume skills with internship requirements to identify matched and missing skills.
+- **TF-IDF Similarity:** Uses TF-IDF vectorization and cosine similarity to measure textual similarity.
+- **Semantic Similarity:** Uses Sentence Transformers to capture contextual similarities between resume content and internship descriptions.
+- **Combined Compatibility Scoring:** Integrates skill matching, TF-IDF similarity, and semantic similarity into one weighted score.
+- **Internship Matching:** Compares internship descriptions and ranks opportunities based on their calculated compatibility.
+- **Interactive Dashboard:** Presents resume analysis, skill gaps, and matching results through a Streamlit interface.
+- **Session-Based State Management:** Preserves analysis results and internship description data while navigating between application pages.
+
+---
 
 ## Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Core programming language |
-| Streamlit | User interface |
-| Scikit-learn | TF-IDF and cosine similarity |
-| PyMuPDF | PDF text extraction |
+| Python | Core application development |
+| Streamlit | Interactive web interface |
+| Scikit-learn | TF-IDF vectorization and cosine similarity |
+| Sentence Transformers | Semantic text similarity |
+| PyMuPDF | PDF text extraction and page rendering |
+| Tesseract OCR | Optical character recognition |
+| Pytesseract | Python integration with Tesseract |
+| OpenCV | Image preprocessing |
+| Pillow | Image processing |
+| NumPy | Numerical and image operations |
 | Pandas | Data handling |
 | Regular Expressions | Text processing and skill extraction |
-| Git & GitHub | Version control |
+| Git & GitHub | Version control and project hosting |
+| Streamlit Community Cloud | Application deployment |
+
+---
 
 ## How It Works
 
-1. User uploads a PDF resume.
-2. The application extracts resume text.
-3. Text is cleaned and processed.
-4. Relevant skills are identified.
-5. The user enters internship descriptions.
-6. Skill matching and text similarity are calculated.
-7. Internships are ranked using a combined compatibility score.
+1. The user uploads a resume.
+2. The application extracts text from the uploaded document using PDF extraction or OCR, depending on the file.
+3. Extracted text is cleaned and processed.
+4. Relevant technical skills are identified and categorized.
+5. The user provides an internship description.
+6. The application extracts the required skills.
+7. Resume skills are compared against internship requirements.
+8. TF-IDF and semantic similarity are calculated.
+9. The individual scores are combined into an overall compatibility score.
+10. The application displays matching skills, missing skills, and compatibility results.
 
-### Compatibility Score
+---
 
-The current system uses the following weighted formula:
+## Compatibility Scoring Methodology
 
-**Combined Score = (Skill Match × 0.70) + (Text Similarity × 0.30)**
+SkillBridge uses a weighted heuristic scoring system combining three components:
 
-The weights are heuristic choices and are not trained or statistically validated.
+| Component | Weight |
+|---|---:|
+| Skill Match | 60% |
+| TF-IDF Similarity | 20% |
+| Semantic Similarity | 20% |
+
+**Combined Score = (Skill Match × 0.60) + (TF-IDF Similarity × 0.20) + (Semantic Similarity × 0.20)**
+
+### 1. Skill Match
+Measures the proportion of required skills identified in the resume that match the internship requirements.
+
+### 2. TF-IDF Similarity
+Uses TF-IDF vectorization and cosine similarity to measure similarity between resume text and internship descriptions.
+
+### 3. Semantic Similarity
+Uses the `all-MiniLM-L6-v2` Sentence Transformer model to generate text embeddings and compare contextual similarity.
+
+**Important:** The weights are manually selected heuristic values, not statistically calibrated using recruiter decisions or hiring datasets. The resulting compatibility score is an indicative measure, not a hiring probability or proof of technical proficiency.
+
+---
 
 ## Project Structure
-
 ```text
-SkillBridge/
+SkillBridge-2.0/
 │
-├── app.py
 ├── ui_app.py
-├── REQUIREMENTS.txt
+├── app.py
+├── data.py
+├── requirements.txt
+├── packages.txt
+├── README.md
 │
 ├── DATA/
 │   ├── resumes/
@@ -87,10 +133,18 @@ SkillBridge/
 │   ├── skill_gap_analyzer.py
 │   ├── internship_parser.py
 │   ├── matching_engine.py
+│   ├── semantic_matcher.py
 │   └── recommender.py
 │
-└── README.md
-```
+├── skillbridge-flux/
+│
+└── screenshots/
+    ├── dashboard.png
+    ├── skill_analysis.png
+    ├── internship_matching_1.png
+    ├── internship_matching_2.png
+    └── internship_matching_3.png
+```    
 
 ## Installation & Setup
 
@@ -114,43 +168,68 @@ python -m venv venv
 
 ### 4. Activate the environment
 
-Windows:
+**Windows:**
 
 ```powershell
 .\venv\Scripts\activate
 ```
 
-### 5. Install dependencies
+### 5. Install Python dependencies
 
 ```bash
-pip install -r REQUIREMENTS.txt
+pip install -r requirements.txt
 ```
 
-### 6. Run the application
+### 6. Install Tesseract OCR
+
+OCR functionality requires the Tesseract OCR engine to be installed separately.
+
+On Windows, install Tesseract OCR and ensure its executable is accessible through your system PATH.
+
+The project also includes `packages.txt` for the Tesseract system dependency used in Streamlit Community Cloud deployment.
+
+### 7. Run the application
 
 ```bash
 streamlit run ui_app.py
 ```
 
+---
+
 ## Current Limitations
 
-- Skill extraction currently relies on a predefined keyword list.
-- TF-IDF measures textual similarity rather than actual hiring probability.
-- Compatibility weights are manually selected.
-- Matching quality depends on the information available in the resume and internship description.
+- Skill extraction relies on a predefined skill database and keyword-based identification.
+- Detecting a skill in a resume does not establish the candidate's actual proficiency.
+- OCR quality can vary depending on document clarity, resolution, formatting, and image quality.
+- TF-IDF measures textual similarity rather than actual technical competence.
+- Semantic similarity identifies contextual relationships but does not independently verify experience or expertise.
+- Compatibility weights are manually selected and have not been validated against real-world hiring outcomes.
+- The application does not currently evaluate professional experience or project relevance as separate scoring components.
 
-## Future Improvements
+---
 
-- Semantic matching using Sentence Transformers.
-- Improved skill extraction.
-- Explainable internship recommendations.
-- More extensive testing and evaluation.
+## Future Development
+
+Potential enhancements for a future release include:
+
+- Experience-aware candidate evaluation.
+- Explainable compatibility scores with supporting resume evidence.
+- Better distinction between professional experience, internships, academic projects, and personal projects.
+- Improved skill extraction and contextual understanding.
 - Expanded skill database.
-- Improved recommendation accuracy.
+- More extensive evaluation using representative resumes and internship descriptions.
+
+---
 
 ## Project Status
 
-Currently under development.
+**SkillBridge 2.0 — Complete**
+
+The current version has been developed, tested, and deployed using Streamlit Community Cloud.
+
+Future enhancements will be developed separately as part of subsequent versions.
+
+---
 
 ## Author
 
@@ -162,4 +241,4 @@ GitHub: https://github.com/aayush06-hash
 
 ---
 
-*Built as a learning project focused on Python, machine learning concepts, NLP and practical application development.*
+*Built as a learning project exploring Python development, natural language processing, machine learning concepts, document processing, and practical application deployment.*

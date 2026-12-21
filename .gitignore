@@ -28,3 +28,7 @@ skillbridge-flux/build/
 skillbridge-flux/*.egg-info/
 skillbridge-flux/**/node_modules/
 skillbridge-flux/**/__pycache__/
+
+# Temporary debugging logs
+import_log.txt
+matching_import_log.txt
