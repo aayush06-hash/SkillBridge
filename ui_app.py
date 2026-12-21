@@ -8,6 +8,7 @@ from SRC.internship_parser import parse_internship_description
 from SRC.skill_gap_analyzer import analyze_skill_gap
 from SRC.matching_engine import (
     calculate_match_score,
+    calculate_semantic_match_score,
     calculate_combined_score
 )
 
@@ -765,7 +766,7 @@ if selected_page == "🏠 Dashboard":
 
         # FLUX LINES HERO
 
-    skillbridge_flux("SkillBridge")
+    #skillbridge_flux("SkillBridge")
 
     st.write("")
 
@@ -858,15 +859,23 @@ if selected_page == "🏠 Dashboard":
                 required_skills
             )
 
-            # Calculate similarity
+            # Calculate TF-IDF similarity
             match_score = calculate_match_score(
                 resume_text,
                 internship_description
             )
 
+            # Calculate semantic similarity
+            semantic_score = calculate_semantic_match_score(
+                resume_text,
+                internship_description
+            )
+
+            # Calculate combined compatibility score
             combined_score = calculate_combined_score(
                 percentage,
-                match_score
+                match_score,
+                semantic_score
             )
 
             st.session_state.analysis_results = {
@@ -876,6 +885,7 @@ if selected_page == "🏠 Dashboard":
                 "missing": missing,
                 "percentage": percentage,
                 "match_score": match_score,
+                "semantic_score": semantic_score,
                 "combined_score": combined_score
             }
 
@@ -976,12 +986,19 @@ if selected_page == "🏠 Dashboard":
 
             st.markdown("### 📚 Skills Detected in Your Resume")
 
-            badges = ""
+            for category, category_skills in resume_skills.items():
 
-            for skill in resume_skills:
-                    badges += f'<span class="skill-badge resume-badge">{skill}</span>'
+                st.markdown(f"**{category}**")
 
-            st.markdown(badges, unsafe_allow_html=True)
+                badges = ""
+
+                for skill in category_skills:
+                    badges += (
+                        f'<span class="skill-badge resume-badge">'
+                        f'{skill}</span>'
+                    )
+
+                st.markdown(badges, unsafe_allow_html=True)
 
 elif selected_page == "📊 Skill Analysis":
 
@@ -997,9 +1014,14 @@ elif selected_page == "📊 Skill Analysis":
         col1, col2, col3 = st.columns(3)
 
         with col1:
+            total_resume_skills = sum(
+                len(category_skills)
+                for category_skills in results["resume_skills"].values()
+            )
+
             st.metric(
                 "Total Resume Skills",
-                len(results["resume_skills"])
+                total_resume_skills
             )
 
         with col2:
@@ -1108,9 +1130,15 @@ elif selected_page == "🎯 Internship Matching":
                         description
                     )
 
+                    semantic_score = calculate_semantic_match_score(
+                        resume_text,
+                        description
+                    )
+
                     combined_score = calculate_combined_score(
                         percentage,
-                        match_score
+                        match_score,
+                        semantic_score
                     )
 
                     results.append({

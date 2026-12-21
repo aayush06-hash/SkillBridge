@@ -4,8 +4,18 @@ def analyze_skill_gap(resume_skills, required_skills):
     missing_skills = []
 
     # Convert resume skills into lowercase
-    resume_skills = [
-        skill.lower() for skill in resume_skills
+    if isinstance(resume_skills, dict):
+
+        resume_skills = [
+            skill.lower()
+            for category_skills in resume_skills.values()
+            for skill in category_skills
+        ]
+
+    else:
+
+        resume_skills = [
+            skill.lower() for skill in resume_skills
     ]
 
     # Check every required skill
@@ -32,13 +42,21 @@ def analyze_skill_gap(resume_skills, required_skills):
 
 # Testing our function
 
-resume_skills = [
-    "python",
-    "java",
-    "sql",
-    "pandas",
-    "numpy"
-]
+resume_skills = {
+    "Programming Languages": [
+        "python",
+        "java"
+    ],
+
+    "Python Libraries": [
+        "pandas",
+        "numpy"
+    ],
+
+    "Databases and Web": [
+        "sql"
+    ]
+}
 
 required_skills = [
     "python",
