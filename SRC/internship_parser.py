@@ -16,12 +16,10 @@ def parse_internship_description(description):
 # Testing the function
 
 internship_description = """
-We are looking for an AI/ML intern.
-
-Candidates should know Python, Machine Learning,
-SQL, Pandas and NumPy.
-
-Knowledge of Deep Learning is preferred.
+Associate, AI Engineer — Northern Trust Corp. (Pune / Maharashtra area; posted Oct 26, 2026)• Focus: Full-stack AI engineering at the intersection of app dev, data engineering, and applied AI.
+• Key duties: Build end-to-end LLM apps (UI + backend + orchestration), enterprise RAG pipelines, multi-step agents, and automated LLM evaluation (accuracy, hallucination, grounding).
+• Stack: Python, React, Postgres, Databricks (Spark/Delta), Azure AI Foundry, LangChain / LangGraph / AutoGen, vector search.
+• Apply: Northern Trust role listing on Shine
 """
 
 skills = parse_internship_description(internship_description)

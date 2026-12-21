@@ -890,7 +890,7 @@ if selected_page == "🏠 Dashboard":
             )
 
             # Analyze skill gap
-            matched, missing, percentage = analyze_skill_gap(
+            matched, related , missing, percentage = analyze_skill_gap(
                 resume_skills,
                 required_skills
             )
@@ -918,6 +918,7 @@ if selected_page == "🏠 Dashboard":
                 "resume_skills": resume_skills,
                 "required_skills": required_skills,
                 "matched": matched,
+                "related": related,
                 "missing": missing,
                 "percentage": percentage,
                 "match_score": match_score,
@@ -941,7 +942,7 @@ if selected_page == "🏠 Dashboard":
         """, unsafe_allow_html=True)
 
         # Three score cards
-        score1, score2, score3 = st.columns(3)
+        score1, score2, score3, score4 = st.columns(4)
 
         with score1:
             st.metric(
@@ -959,6 +960,23 @@ if selected_page == "🏠 Dashboard":
             st.metric(
                 "🧠 Text Similarity",
                 f"{results['match_score']}%"
+            )
+
+        with score4:
+            total_required = (
+                len(results["matched"]) +
+                len(results["related"]) +
+                len(results["missing"])
+            )
+
+            related_percentage = (
+                len(results["related"]) / total_required * 100
+                if total_required > 0 else 0
+            )
+
+            st.metric(
+                "🔗 Related Match",
+                f"{related_percentage:.2f}%"
             )
 
         st.markdown("### Your Skill Coverage")
@@ -1092,15 +1110,25 @@ elif selected_page == "📊 Skill Analysis":
         else:
             st.write("No matching skills found.")
 
+
+        st.subheader("Related Skills Detected")
+
+        if results["related"]:
+            for item in results["related"]:
+                required = item["required_skill"]
+                evidence = ", ".join(item["resume_skills"])
+
+                st.write(f"**{required.title()}** ← {evidence}")
+        else:
+            st.write("No related skills detected.")
+
+
         st.subheader("Skills You Should Learn")
 
         if results["missing"]:
             st.write(", ".join(results["missing"]))
         else:
             st.success("You have all the required skills!")
-
-    else:
-        st.info("Please analyze your resume on the Dashboard first.")
 
 elif selected_page == "🎯 Internship Matching":
 
@@ -1167,7 +1195,7 @@ elif selected_page == "🎯 Internship Matching":
                         description
                     )
 
-                    matched, missing, percentage = analyze_skill_gap(
+                    matched, related ,missing, percentage = analyze_skill_gap(
                         resume_skills,
                         required_skills
                     )
@@ -1194,6 +1222,7 @@ elif selected_page == "🎯 Internship Matching":
                         "Skill Match": percentage,
                         "Text Similarity": match_score,
                         "Matched Skills": matched,
+                        "Related Skills": related,
                         "Missing Skills": missing
                     })
 

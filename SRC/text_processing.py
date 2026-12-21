@@ -1,5 +1,6 @@
 import re
 
+
 def clean_text(text):
 
     # Convert text to lowercase
@@ -20,18 +21,20 @@ def clean_text(text):
     return text.strip()
 
 
-# Testing our function
-sample_text = """
-MY SKILLS:
-Python, JAVA, Machine Learning!!
+if __name__ == "__main__":
 
-I have worked on 2 projects.
-"""
+    # Testing our function
+    sample_text = """
+    MY SKILLS:
+    Python, JAVA, Machine Learning!!
 
-cleaned_text = clean_text(sample_text)
+    I have worked on 2 projects.
+    """
 
-print("Original Text:")
-print(sample_text)
+    cleaned_text = clean_text(sample_text)
 
-print("\nCleaned Text:")
-print(cleaned_text)
+    print("Original Text:")
+    print(sample_text)
+
+    print("\nCleaned Text:")
+    print(cleaned_text)
