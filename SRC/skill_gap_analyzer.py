@@ -1,5 +1,7 @@
 RELATED_SKILLS = {
-    "apache spark": ["pyspark"],
+    "apache spark": [
+        "pyspark"
+    ],
 
     "vector search": [
         "pinecone",
@@ -9,6 +11,20 @@ RELATED_SKILLS = {
 
     "llm evaluation": [
         "langsmith"
+    ],
+
+    "generative ai": [
+        "large language models",
+        "gpt"
+    ],
+
+    "knowledge graphs": [
+        "neo4j"
+    ],
+
+    "data pipelines": [
+        "etl",
+        "elt",
     ]
 }
 

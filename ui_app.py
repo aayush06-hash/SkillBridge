@@ -876,6 +876,7 @@ if selected_page == "🏠 Dashboard":
 
             # Clean resume
             cleaned_resume = clean_text(resume_text)
+            st.text(cleaned_resume)
 
             # Extract resume skills
             resume_skills = extract_skills(cleaned_resume)

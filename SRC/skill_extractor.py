@@ -24,7 +24,9 @@ skills_by_category = {
         "unsupervised learning": ["unsupervised learning"],
         "reinforcement learning": ["reinforcement learning"],
         "predictive modeling": ["predictive modeling"],
-        "feature engineering": ["feature engineering"]
+        "feature engineering": ["feature engineering"],
+        "oracle automl": ["oracle automl"],
+        "oracle ads sdk": ["oracle ads sdk", "oracle ads sdks"]
     },
 
     "Python Libraries": {
@@ -52,6 +54,7 @@ skills_by_category = {
         "fine-tuning": ["fine tuning", "fine-tuning"],
         "openai api": ["openai api"],
         "llm evaluation": ["llm evaluation"],
+        "langsmith": ["langsmith"],
         "hallucination detection": ["hallucination detection"]
     },
 
@@ -144,7 +147,12 @@ skills_by_category = {
         "django": ["django"],
         "rest api": ["rest api", "rest apis", "restful api"],
         "graphql": ["graphql"],
-        "backend development": ["backend development"]
+        "backend development": ["backend development"],
+        "jersey": ["jersey", "jersey framework"],
+        "oracle integration cloud": [
+            "oracle integration cloud",
+            "oic"
+        ],
     },
 
     "Frontend Development": {
@@ -184,7 +192,9 @@ skills_by_category = {
         "jupyter notebook": ["jupyter notebook", "jupyter"],
         "linux": ["linux"],
         "visual studio code": ["visual studio code", "vscode"],
-        "postman": ["postman"]
+        "postman": ["postman"],
+        "maven": ["maven"],
+        "junit": ["junit"],
     }
 }
 
@@ -225,10 +235,10 @@ def extract_skills(text):
 if __name__ == "__main__":
 
     sample_text = """
-    I have experience with Python, ML, GenAI,
-    LangChain, Postgres, PostgreSQL, Spark,
-    Apache Spark, ReactJS and FastAPI.
+    I have used LangSmith for evaluating and monitoring LLM applications.
     """
+
+    print(extract_skills(sample_text))
 
     skills = extract_skills(sample_text)
 
