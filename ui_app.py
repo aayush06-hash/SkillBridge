@@ -11,6 +11,28 @@ from SRC.matching_engine import (
     calculate_semantic_match_score,
     calculate_combined_score
 )
+import sys
+from importlib.metadata import version, PackageNotFoundError
+st.write("### Environment Diagnostics")
+
+st.write("Python Version:", sys.version)
+
+packages = [
+    "streamlit",
+    "sentence-transformers",
+    "transformers",
+    "torch",
+    "scikit-learn",
+    "numpy",
+    "pymupdf",
+    "pytesseract"
+]
+
+for package in packages:
+    try:
+        st.write(package, version(package))
+    except PackageNotFoundError:
+        st.write(package, "Not installed")
 
 # Initialize persistent session state
 
